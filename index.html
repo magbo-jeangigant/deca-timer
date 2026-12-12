@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#153d35">
+<title>DECA Roleplay Timer</title>
+<style>
+:root{color-scheme:light;--paper:#f6f6f0;--ink:#173e36;--muted:#586b62;--line:#d3dbd0;--mint:#e0f0df;--orange:#a93f22;font:16px/1.4 "DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #ba5e23;outline-offset:3px}button{touch-action:manipulation}.wrap{width:min(1180px,calc(100% - 64px));margin:auto}.mast{background:var(--ink);color:#eff7ec;position:relative;overflow:hidden}.mast .wrap{position:relative;padding:30px 0 34px}.identity{display:flex;align-items:center;gap:10px;font-size:.88rem;font-weight:750;letter-spacing:.04em}.diamond{display:inline-block;width:18px;height:18px;border:2px solid #c6ecb5;transform:rotate(45deg);box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 5px #c6ecb5}.mast h1{font-family:"Arial",sans-serif;letter-spacing:-.065em;font-size:clamp(2.65rem,5vw,4.25rem);margin:15px 0 0;line-height:1.05}.dial{position:absolute;right:3%;top:-64px;width:270px;height:270px;border-radius:50%;border:1px solid #527064;opacity:.82;background:repeating-conic-gradient(from -1deg, #668576 0deg 1deg, transparent 1deg 6deg);mask-image:radial-gradient(circle,transparent 56%,black 57%);pointer-events:none}.needle{position:absolute;right:calc(3% + 132px);top:68px;width:116px;height:3px;background:#e5a075;transform-origin:right;transform:rotate(136deg);pointer-events:none}.needle:after{content:'';position:absolute;right:-5px;top:-4px;width:11px;height:11px;border-radius:50%;background:#e5a075}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 0;border-bottom:1px solid var(--line)}.tabs{display:flex;background:#e7eae0;padding:4px;border-radius:12px;gap:3px}.tab,.quiet,.btn,.textbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:660}.tab{background:transparent;border:0;border-radius:9px;padding:8px 20px;min-height:40px;color:var(--muted)}.tab[aria-selected=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #203e3024}.tab[data-due=true]:after{content:'!';color:white;background:var(--orange);font-size:.73rem;border-radius:100%;width:18px;height:18px}.quiet{background:transparent;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:.88rem}.quiet:hover,.secondary:hover{background:#e9efe5}.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+section{margin-top:28px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:15px}h2{font-family:Arial,sans-serif;font-size:1.55rem;letter-spacing:-.045em;margin:0}.sub{font-size:.91rem;color:var(--muted);margin:4px 0 0}.count{font-size:.82rem;font-weight:700;white-space:nowrap}.cards{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:13px;min-width:0}.card-head,.row,.buttons{display:flex;align-items:center;gap:8px}.card-head{justify-content:space-between}.slot,.eyelabel{font:700 .73rem/1.3 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}.slot{color:var(--muted)}.badge{display:inline-flex;align-items:center;gap:6px;background:#eef1eb;border-radius:20px;padding:4px 9px;font-size:.74rem;font-weight:680;white-space:nowrap}.badge:before{content:'';width:6px;height:6px;background:#839389;border-radius:50%}.running .badge{background:#ddf1de}.running .badge:before{background:#2f8050}.paused .badge{background:#fff0c8}.paused .badge:before{background:#a16b05}.due .badge{background:#ffe4d9;color:#973a1f}.due .badge:before{background:#c24e29}.due{border-color:#d8977e}.name{background:#fff;width:100%;border-radius:6px;border:1px solid var(--line);padding:9px 11px;font-size:.91rem}.name::placeholder{color:#69756e}.clockbox{background:#f0f4ed;border-radius:9px;padding:15px 16px 12px}.clock{font-family:"Barlow",Arial,sans-serif;font-size:clamp(2.9rem,4.7vw,4.1rem);line-height:1.08;letter-spacing:-.055em;font-weight:600;font-variant-numeric:tabular-nums}.meter{height:4px;border-radius:4px;background:#dce4d9;margin-top:9px;overflow:hidden}.fill{height:100%;background:#78947c;transform-origin:left}.running .fill{background:#45855f}.due .clockbox{background:#fff0e8;color:var(--orange)}.btn{background:var(--ink);color:white;border:1px solid transparent;padding:10px 14px;border-radius:8px;font-size:.9rem;min-height:43px}.btn:hover{background:#275649}.btn.secondary{background:white;border-color:var(--line);color:var(--ink)}.btn.secondary:hover{background:#eef3ea}.wide{width:100%}.buttons .btn{flex:1}.textbtn{font-size:.81rem;background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:7px}.links{display:flex;justify-content:space-between;flex-wrap:wrap}.judge-area{margin-top:30px}.empty{display:flex;align-items:center;gap:15px;padding:21px;border:1px dashed #abbcac;border-radius:12px;color:var(--muted)}.empty .iconbox{width:40px;height:40px;display:grid;place-items:center;background:#e6ebe0;border-radius:10px}.empty strong{display:block;color:var(--ink);font-size:.96rem}.empty p{font-size:.88rem;margin:3px 0 0}.judge-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:20px;border:1px solid var(--line);border-radius:12px;background:white;padding:16px 20px;margin-top:9px}.judge-row strong{overflow-wrap:anywhere}.judge-row .clock{font-size:2.25rem;white-space:nowrap}.judge-row.due{background:#fff2e9;border-color:#dbab94}.judge-row.due .clock{color:var(--orange)}.judge-label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}footer{margin:28px 0 20px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:.78rem}dialog{width:min(390px,92vw);padding:24px;border:1px solid var(--line);border-radius:16px;color:var(--ink)}dialog::backdrop{background:#122d2680}dialog p{color:var(--muted);margin:10px 0 20px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.hidden{display:none}
+@media(max-width:820px){.wrap{width:calc(100% - 36px)}.cards{gap:10px}.card{padding:13px}.tab{padding:7px 15px}.judge-row{gap:12px}.buttons{flex-wrap:wrap}}
+@media(max-width:660px){.cards{grid-template-columns:1fr}.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(108px,.8fr);gap:10px 14px;padding:16px}.card-head,.card .links{grid-column:1/-1}.card .clockbox{grid-column:2;grid-row:2/4;align-content:center}.card .name,.card .buttons{grid-column:1}.clock{font-size:2.8rem}.dial{right:-95px}.needle{right:37px}.mast .wrap{padding:22px 0 26px}.toolbar{padding:16px 0}.section-head{align-items:flex-start}.judge-row{grid-template-columns:minmax(0,1fr) auto}.judge-row .buttons{grid-column:1/-1}.sub{font-size:.83rem}.quiet{font-size:.8rem;padding:8px}.tab{padding:6px 11px}.wrap{width:calc(100% - 28px)}}
+@media(max-width:370px){.tab .ico{display:none}.clock{font-size:2.3rem}.card{grid-template-columns:minmax(0,1fr) 105px}.needle,.dial{opacity:.35}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap"><div class="dial" aria-hidden="true"></div><div class="needle" aria-hidden="true"></div><div class="identity"><i class="diamond" aria-hidden="true"></i> DECA</div><h1>Roleplay timer</h1></div></header>
+<main class="wrap">
+<div class="toolbar"><div class="tabs" role="tablist" aria-label="Event type"><button id="solo" class="tab" role="tab" aria-controls="panel">Solo</button><button id="team" class="tab" role="tab" aria-controls="panel">Team</button></div><button id="sound" class="quiet" type="button"></button></div>
+<div id="panel" role="tabpanel">
+<section aria-labelledby="prep-heading"><div class="section-head"><div><h2 id="prep-heading">Preparation</h2><p class="sub" id="prep-info"></p></div><span class="count" id="capacity"></span></div><div class="cards" id="cards"></div></section>
+<section class="judge-area" aria-labelledby="judge-heading"><div class="section-head"><div><h2 id="judge-heading">With the judge</h2><p class="sub">10 minutes per roleplay</p></div><span class="count" id="judge-count"></span></div><div id="judges"></div></section>
+</div><footer id="saving"></footer></main>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+<dialog id="confirm"><h2 id="question"></h2><p id="detail"></p><form method="dialog" class="buttons"><button class="btn secondary" value="cancel" autofocus>Cancel</button><button id="accept" class="btn" value="yes">Confirm</button></form></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const shapes={solo:'<circle cx="12" cy="7" r="3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/>',team:'<circle cx="9" cy="7" r="3"/><path d="M2 20v-2a7 7 0 0 1 14 0v2m0-16a3 3 0 0 1 0 6m2 3a6 6 0 0 1 4 6"/>',play:'<path d="m8 5 11 7-11 7z"/>',pause:'<path d="M8 5v14m8-14v14"/>',bell:'<path d="M4 17h16l-2-3V9a6 6 0 0 0-12 0v5l-2 3zm6 3a2 2 0 0 0 4 0"/>',mute:'<path d="m3 3 18 18M6 9v5l-2 3h12m3-3-1-1V9a6 6 0 0 0-9-5m1 16a2 2 0 0 0 4 0"/>',judge:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 6-7"/>',arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>'};
+const icon=s=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+shapes[s]+'</svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key='deca-roleplay-desk-v1', modes=['solo','team'], minutes={solo:10,team:15};
+const empty=()=>({name:'',person:'',status:'idle',end:0,left:0});
+const group=n=>({slots:Array.from({length:n},empty),judges:[],next:1});
+let data={mode:'solo',sound:false,solo:group(3),team:group(2)},storageOK=true;
+try{const prior=JSON.parse(localStorage.getItem(key));if(prior&&modes.includes(prior.mode)&&modes.every((m,i)=>prior[m]?.slots?.length===3-i&&Array.isArray(prior[m].judges)))data=prior;}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(data));storageOK=true;}catch{storageOK=false;}
+$('saving').textContent=storageOK?'Session saved in this browser on this device.':'Browser storage unavailable. Keep this page open to retain your timers.';}
+const label=r=>r.name.trim()||r.person;
+const remaining=(r,full)=>r.status==='idle'?full:r.status==='running'?Math.max(0,r.end-Date.now()):r.left;
+const duration=m=>minutes[m]*60000;
+function time(ms){const n=Math.ceil(ms/1000);return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');}
+let audio;
+function enableAudio(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audio??=new C();if(audio.state==='suspended')audio.resume().catch(()=>{});}catch{}}
+function chime(){if(!data.sound||audio?.state!=='running')return;[660,880].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.19;o.frequency.value=f;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.14,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.31);});}
+const btn=(action,title,symbol,secondary=false)=>'<button type="button" class="btn'+(secondary?' secondary':'')+'" data-act="'+action+'">'+(symbol?icon(symbol):'')+title+'</button>';
+const link=(action,title)=>'<button class="textbtn" data-act="'+action+'">'+title+'</button>';
+const badge=(r,judge=false)=>'<span class="badge">'+({idle:'Available',running:judge?'Judging':'Preparing',paused:'Paused',due:judge?'Time is up':'Prep complete'}[r.status])+'</span>';
+function card(r,i,m){
+ const active=r.status!=='idle',paused=r.status==='paused',done=r.status==='due',tag='Prep '+String(i+1).padStart(2,'0');
+ let actions=btn('start','Start prep','play'),links='';
+ if(active){
+ actions=done?btn('judge','Start judging','arrow'):btn(paused?'resume':'pause',paused?'Resume':'Pause',paused?'play':'pause',true);
+ links='<div class="links">'+link('clear','Clear slot')+(done?'':link('judge','Start judging →'))+'</div>';
+ }
+ const ph=r.person||(m==='solo'?'Participant name':'Team name')+' (optional)';
+ return '<article class="card '+r.status+'" data-slot="'+i+'" aria-label="'+tag+'"><div class="card-head"><span class="slot">'+tag+'</span>'+badge(r)+'</div><input class="name" maxlength="60" value="'+esc(r.name)+'" placeholder="'+esc(ph)+'" aria-label="'+tag+' '+(m==='solo'?'participant':'team')+' name"><div class="clockbox"><div class="clock" role="timer"></div><div class="meter"><div class="fill"></div></div></div><div class="buttons">'+actions+'</div>'+links+'</article>';
+}
+function judging(r,i){
+ const done=r.status==='due',paused=r.status==='paused';
+ return '<article class="judge-row '+r.status+'" data-judge="'+i+'"><div><div class="judge-label"><strong>'+esc(label(r))+'</strong>'+badge(r,true)+'</div><span class="slot">From prep '+String(r.from+1).padStart(2,'0')+'</span></div><div class="clock" role="timer"></div><div class="buttons">'+(done?'':btn(paused?'resume':'pause',paused?'Resume':'Pause',paused?'play':'pause',true))+btn('finish','Finish','judge')+'</div></article>';
+}
+function clocks(){
+ const m=data.mode,g=data[m];
+ document.querySelectorAll('[data-slot],[data-judge]').forEach(el=>{
+ const prep=el.hasAttribute('data-slot'),r=prep?g.slots[+el.dataset.slot]:g.judges[+el.dataset.judge],full=prep?duration(m):600000,ms=remaining(r,full),clock=el.querySelector('.clock'),str=time(ms);
+ if(clock.textContent!==str)clock.textContent=str;
+ if(prep)el.querySelector('.fill').style.transform='scaleX('+Math.min(1,ms/full)+')';
+ });
+}
+function render(){
+ const m=data.mode,g=data[m];
+ for(const t of modes){const b=$(t),due=[...data[t].slots,...data[t].judges].filter(r=>r.status==='due').length;
+ b.innerHTML=icon(t)+(t==='solo'?'Solo':'Team');b.setAttribute('aria-selected',String(m===t));b.tabIndex=m===t?0:-1;b.dataset.due=String(due>0);
+ b.setAttribute('aria-label',(t==='solo'?'Solo':'Team')+(due?', '+due+' expired timers':''));}
+ $('panel').setAttribute('aria-labelledby',m);$('sound').innerHTML=icon(data.sound?'bell':'mute')+'Sound '+(data.sound?'on':'off');$('sound').setAttribute('aria-pressed',data.sound);
+ $('prep-info').textContent=minutes[m]+' minutes per '+(m==='solo'?'participant':'team');
+ $('capacity').textContent=g.slots.filter(r=>r.status!=='idle').length+' / '+g.slots.length+' in use';
+ $('judge-count').textContent=g.judges.length+' with judge';
+ $('cards').style.setProperty('--cols',g.slots.length);
+ $('cards').innerHTML=g.slots.map((r,i)=>card(r,i,m)).join('');
+ $('judges').innerHTML=g.judges.length?g.judges.map(judging).join(''):'<div class="empty"><div class="iconbox">'+icon('judge')+'</div><div><strong>No '+(m==='solo'?'participants':'teams')+' with a judge</strong><p>Select Start judging on a prep timer when the roleplay begins.</p></div></div>';clocks();
+}
+function expire(){let messages=[];
+ for(const m of modes){for(const [stage,records] of [['prep',data[m].slots],['judging',data[m].judges]]){
+ for(const r of records){if(r.status==='running'&&r.end<=Date.now()){r.status='due';r.left=0;messages.push(label(r)+' '+stage+' time is up.');}}}}
+ if(!messages.length)return false;
+ save();render();$('live').textContent=messages.join(' ');chime();return true;
+}
+let pending=null;
+function confirmAction(title,description,accept,run){$('question').textContent=title;$('detail').textContent=description;$('accept').textContent=accept;pending=run;$('confirm').returnValue='';$('confirm').showModal();}
+$('confirm').addEventListener('close',()=>{const f=pending;pending=null;if($('confirm').returnValue==='yes'&&f)f();});
+$('confirm').setAttribute('aria-labelledby','question');
+function switchMode(m){data.mode=m;save();render();}
+for(const m of modes){$(m).onclick=()=>switchMode(m);$(m).onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const t=e.key==='Home'?'solo':e.key==='End'?'team':m==='solo'?'team':'solo';switchMode(t);$(t).focus();}};}
+$('sound').onclick=async()=>{data.sound=!data.sound;if(data.sound)enableAudio();save();render();if(data.sound&&audio){try{await audio.resume();chime();}catch{}}};
+$('cards').oninput=e=>{if(e.target.matches('.name')){data[data.mode].slots[+e.target.closest('[data-slot]').dataset.slot].name=e.target.value;save();}};
+function commit(message){save();render();$('live').textContent=message;}
+$('panel').onclick=e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;if(data.sound)enableAudio();
+ const el=b.closest('[data-slot],[data-judge]'),prep=el.hasAttribute('data-slot'),m=data.mode,g=data[m],idx=+(prep?el.dataset.slot:el.dataset.judge),r=(prep?g.slots:g.judges)[idx],a=b.dataset.act;
+ if(!r)return;expire();
+ if(a==='start'&&r.status==='idle'){r.person=(m==='solo'?'Participant ':'Team ')+g.next++;r.status='running';r.end=Date.now()+duration(m);commit(label(r)+' started prep.');}
+ if(a==='pause'&&r.status==='running'){r.left=remaining(r,0);r.status='paused';commit(label(r)+' paused.');}
+ if(a==='resume'&&r.status==='paused'){r.end=Date.now()+r.left;r.status='running';commit(label(r)+' resumed.');}
+ if(a==='judge'&&prep&&r.status!=='idle'){
+ const move=()=>{g.judges.push({...r,from:idx,status:'running',left:0,end:Date.now()+600000});g.slots[idx]=empty();commit(label(r)+' started judging.');};
+ if(r.status==='due')move();else confirmAction('Start judging now?',label(r)+' has '+time(remaining(r,0))+' of prep left. Start their 10-minute judge timer and free this prep slot?','Start judging',move);}
+ if(a==='clear'&&prep){confirmAction('Clear this prep slot?','This ends prep for '+label(r)+' and frees the slot.','Clear slot',()=>{g.slots[idx]=empty();commit('Prep slot cleared.');});}
+ if(a==='finish'&&!prep){const finish=()=>{g.judges.splice(idx,1);commit(label(r)+' finished judging.');};if(r.status==='due')finish();else confirmAction('Finish this roleplay?',label(r)+' has '+time(remaining(r,0))+' left with the judge.','Finish roleplay',finish);}
+};
+function tick(){const focus=document.activeElement,slot=focus.matches('.name')?focus.closest('[data-slot]').dataset.slot:null,start=slot!==null?focus.selectionStart:0,end=slot!==null?focus.selectionEnd:0;
+ if(expire()&&slot!==null){const field=document.querySelector('[data-slot="'+slot+'"] .name');field.focus({preventScroll:true});field.setSelectionRange(start,end);}else clocks();}
+save();render();tick();setInterval(tick,250);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
+</script>
+</body></html>
